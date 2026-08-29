@@ -22,3 +22,11 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# 媒體檔案（照片影片改用雲端儲存）
+public/gallery/**/*.jpg
+public/gallery/**/*.jpeg
+public/gallery/**/*.png
+public/gallery/**/*.mov
+public/gallery/**/*.MOV
+public/gallery/**/*.mp4
