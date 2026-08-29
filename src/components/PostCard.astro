@@ -1,0 +1,33 @@
+---
+const { title, date, excerpt, slug } = Astro.props;
+---
+
+
+<a href={`/blog/${slug}`} class="post-card">
+  <article>
+    <h2>{title}</h2>
+    <time>{date}</time>
+    <p>{excerpt}</p>
+  </article>
+</a>
+
+ <style>
+  .post-card {
+    text-decoration: none;
+    color: inherit;
+    display: block;        /* <a> 預設是行內元素，改成 block 才能撐開整張卡片 */
+    margin-bottom: 1rem;
+  }
+
+  article {
+    border-radius: 16px;
+    padding: 1.5rem;
+    background: #f3f7f8;
+    cursor: pointer;
+    transition: transform 0.2s ease;  /* 滑鼠移上去時的過渡效果 */
+  }
+
+  article:hover {
+    transform: translateY(-4px);  /* 滑鼠移上去時卡片微微上浮 */
+  }
+</style>

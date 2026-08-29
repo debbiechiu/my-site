@@ -1,17 +1,147 @@
 ---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
 
+const posts = await getCollection('blog');
+const sortedPosts = posts.sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title="我的網站 - HOME">  
+  <div id="opening-wrapper">
+
+    <section id="scene-intro" class="scene">
+      <h1>Deb's</h1>
+      <p>life ／ photography ／ #stillDayDreaming</p>
+    </section>
+  
+    <section id="scene-blog" class="scene">
+          <h2>Articles</h2>
+          {sortedPosts.map((post) => (
+            <PostCard
+              title={post.data.title}
+              date={post.data.pubDate.toLocaleDateString()}
+              excerpt={post.data.description}
+              slug={post.id}
+            />
+          ))}
+          
+          <a href="/blog" class="see-all">see more→</a>
+    </section>
+
+    <section id="scene-photo" class="scene">
+      <h1>Photos</h1>
+      <p>have a glimpse of my life</p>
+
+      <!--預覽-->
+      <div class="photo-grid">
+        <a href="/gallery/japan-2026">
+          <img src="/gallery/台南麻/photo-1.jpg" alt="日本 2026" />
+        </a>
+        <a href="/gallery/japan-2026">
+          <img src="/gallery/japan-2024/photo-2.jpg" alt="日本 2026" />
+        </a>
+        <a href="/gallery/daily-life">
+          <img src="/gallery/daily-life/photo-1.JPG" alt="日常" />
+        </a>
+      </div>
+
+      <a href="/gallery" class="see-all">看所有相簿 →</a>
+    </section>
+
+  </div>
+
+  
+</BaseLayout>
+
+<style>
+  .scene {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 4rem 2rem;
+    
+  }
+
+  #scene-intro {
+    background: #8fb1b9;
+    color: #ffffff;
+  }
+
+  #scene-blog {
+    background: #cddce0;
+    color: #464646;
+    padding: 25rem;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  #scene-photo {
+    background: #8fb1b9;
+    color: #ffffff;
+  }
+
+  .photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.photo-grid img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.see-all {
+  display: inline-block;
+  margin-top: 1.5rem;
+  text-decoration: none;
+}
+</style>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // 第一景：滾動時淡出
+  gsap.to('#scene-intro', {
+    opacity: 0,
+    scrollTrigger: {
+      trigger: '#scene-intro',
+      start: 'top top',      // 第一景頂端碰到視窗頂端時開始
+      end: 'bottom top',     // 第一景底端離開視窗頂端時結束
+      scrub: true,           // 動畫進度跟滾動位置同步，雙向都有效
+    },
+  });
+
+  // 第二景：滾進來時淡入
+  gsap.from('#scene-blog', {
+    opacity: 0,
+    scrollTrigger: {
+      trigger: '#scene-blog',
+      start: 'top 80%',
+      end: 'top 30%',
+      scrub: true,
+    },
+  });
+
+  // 文章卡片：依序淡入（這個保留 ScrollTrigger 但不用 scrub，單次觸發就好）
+  gsap.from('.post-card', {
+    opacity: 0,
+    y: 30,
+    duration: 0.6,
+    stagger: 0.15,
+    scrollTrigger: {
+      trigger: '.post-card',
+      start: 'top 80%',
+    },
+  });
+</script>

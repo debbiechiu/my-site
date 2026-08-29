@@ -1,0 +1,110 @@
+---
+const navItems = [
+  { href: "/", label: "HOME" },
+  { href: "/about", label: "ABOUT" },
+  { href: "/gallery", label: "GALLERY" },
+  
+
+];
+
+const interestItems = [
+  { href: "/interests/books", label: "BOOKS" },
+  { href: "/interests/movies", label: "MOVIES" },
+  { href: "/interests/marathon", label: "MARATHON" },
+
+];
+---
+
+<nav>
+  {navItems.map((item) => (
+    <a href={item.href}>{item.label}</a>
+  ))}
+
+  <!-- Interests 下拉選單 -->
+  <div class="dropdown">
+    <span class="dropdown-trigger">INTEREST</span>
+    <div class="dropdown-menu">
+      {interestItems.map((item) => (
+        <a href={item.href}>{item.label}</a>
+      ))}
+    </div>
+  </div>
+</nav>
+
+<style>
+  nav {
+    background: #ffffff;
+    border-bottom: 0px solid #e5e5e5;  /* 細灰色分隔線 */
+    padding: 0 2rem;
+    height: 60px;
+    display: flex;
+    align-items: center;   /* 連結垂直置中 */
+    gap: 2rem;             /* 連結之間的間距 */
+    position: sticky;      /* 滾動時固定在頂部 */
+    top: 0;
+    z-index: 100;          /* 確保導覽列在其他內容上方 */
+  }
+
+  a {
+    text-decoration: none;
+    color: #8fb1b9;
+    font-size: 0.95rem;
+    padding: 0.25rem 0;
+    border-bottom: 2px solid transparent;  /* 預設透明底線 */
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+
+  a:hover {
+    color: #ffffff;
+    border-bottom-color: #000000;  /* 滑鼠移上去時出現底線 */
+  }
+
+  /* 下拉選單容器 */
+  .dropdown {
+    position: relative;  /* 讓子選單以這個為基準定位 */
+    height: 100%;
+    display: flex;
+    align-items: center;
+  }
+
+  /* "Interests" 文字 */
+  .dropdown-trigger {
+    
+    color: #8fb1b9;
+    font-size: 0.95rem;
+    cursor: pointer;
+  }
+
+  /* 下拉選單本體：預設隱藏 */
+  .dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;           /* 緊接在 nav 下方出現 */
+    left: 0;
+    background: #8fb1b9;
+    border: 0px solid #e5e5e5;
+    border-radius: 0px;
+    padding: 0rem 0;
+    min-width: 140px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    flex-direction: column;
+  }
+
+  /* 滑鼠移到 .dropdown 上時，顯示選單 */
+  .dropdown:hover .dropdown-menu {
+    display: flex;
+  }
+
+  /* 選單裡的連結 */
+  .dropdown-menu a {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+    transition: background 0.15s ease;
+  }
+
+  .dropdown-menu a:hover {
+    background: #cbdce0;
+  }
+</style>

@@ -1,0 +1,36 @@
+---
+import Nav from '../components/Nav.astro';
+const { title } = Astro.props;
+---
+
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <Nav />
+
+    <main>
+      <slot />
+    </main>
+
+    <footer>
+      <p>© 2026 我的網站</p>
+    </footer>
+  </body>
+
+  <style>
+    body{
+      background: #ffffff;
+      margin:0
+    }
+
+    main {
+      padding: 0.5rem;
+      margin: 0 auto;
+    }
+    
+  </style>
+</html>
