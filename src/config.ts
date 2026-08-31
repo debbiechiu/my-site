@@ -1,0 +1,1 @@
+export const CLOUDINARY_BASE = "https://res.cloudinary.com/uh0tmzvv/image/upload";

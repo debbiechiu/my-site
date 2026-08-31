@@ -1,14 +1,16 @@
 ---
+import { CLOUDINARY_BASE } from '../config.ts';
 const { title, description, cover, slug } = Astro.props;
 ---
 
 <a href={`/gallery/${slug}`} class="album-card">
-  <img src={`/gallery/${slug}/${cover}`} alt={title} />
+  <img src={`${CLOUDINARY_BASE}/${cover}`} alt={title} />
   <div class="album-info">
     <h2>{title}</h2>
     <p>{description}</p>
   </div>
 </a>
+
 
 <style>
   .album-card {

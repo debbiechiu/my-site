@@ -10,13 +10,19 @@ const blog = defineCollection({
   }),
 });
 
+
+
 const gallery = defineCollection({
   loader: glob({ pattern: '**/index.md', base: './src/gallery' }),
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    cover: z.string(),        // 封面照片的檔名
+    cover: z.string(),
     date: z.coerce.date(),
+    photos: z.array(z.object({
+      url: z.string(),
+      alt: z.string(),
+    })).optional(),
   }),
 });
 

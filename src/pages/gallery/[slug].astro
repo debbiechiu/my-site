@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CLOUDINARY_BASE } from '../../config.ts';
 
 export async function getStaticPaths() {
   const albums = await getCollection('gallery');
@@ -11,9 +12,6 @@ export async function getStaticPaths() {
 }
 
 const { album } = Astro.props;
-
-// 這裡先用假資料，之後教你怎麼自動讀取資料夾裡的所有照片
-const photos = ['photo-1.jpg', 'photo-2.jpg'];
 ---
 
 <BaseLayout title={album.data.title}>
@@ -21,10 +19,11 @@ const photos = ['photo-1.jpg', 'photo-2.jpg'];
   <p>{album.data.description}</p>
 
   <div class="photo-grid">
-    {photos.map((photo) => (
+    {album.data.photos?.map((photo) => (
       <img
-        src={`/gallery/${album.id}/${photo}`}
-        alt={photo}
+        src={`${CLOUDINARY_BASE}/${photo.url}`}
+        alt={photo.alt}
+        loading="lazy" //效能優化
       />
     ))}
   </div>
